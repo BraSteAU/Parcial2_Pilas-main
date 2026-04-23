@@ -8,16 +8,34 @@ public class Menu {
         System.out.println("Navegador ");
         System.out.println("1) Visitar pagina: \n2)Retroceder\n3)Mostrar\n4)Salir");
         int opcion=sc.nextInt();
+        sc.nextLine();
         while (opcion!=4) {
             switch (opcion) {
                 case 1:
-                    navegador.ingresar();
+                    boolean condicion = true;
+                    while (condicion) {
+                        System.out.println("Ingrese la URL de la pagina a visitar: ");
+                        String url = sc.nextLine();
+                        System.out.println("Titulo de la pagina: ");
+                        String titulo = sc.nextLine();
+                        navegador.ingresar(url, titulo);
+                        System.out.println("Desea continuar 1) si , 2) no");
+                        int opt = sc.nextInt();
+                        sc.nextLine();
+                        if (opt == 2) {
+                            condicion = false;
+                        }
+                    }
                     break;
 
                 case 2:
-                    navegador.retroceder();
-                    break;
-                
+                    PaginaWeb actual = navegador.retroceder();
+                    if (actual != null) {
+                        System.out.println("Ahora estas en: " + actual.getTitulo());
+                    } else {
+                        System.out.println("No hay paginas en el historial.");
+                    }
+                    break;   
                 case 3:
                     navegador.mostrar();
                     break;
